@@ -609,7 +609,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       var sz=n<10?34:n<50?40:n<150?46:52,k=n<10?'':n<50?' cl--m':' cl--l';
       return L.divIcon({html:'<div class="cl'+k+(pend?' cl--pending':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+n+'</div>',className:'',iconSize:[sz,sz]});}});
   var markers=S.map(function(s,i){var m=L.circleMarker([s[6],s[7]],Object.assign({renderer:renderer},style(s)));m._i=i;
-    m.bindTooltip(s[0],{direction:'top',offset:[0,-6]});m.on('click',function(){select(i,false);});return m;});
+    m.bindTooltip(esc(s[0]),{direction:'top',offset:[0,-6]});m.on('click',function(){select(i,false);});return m;});
   cluster.addLayers(markers);map.addLayer(cluster);
   var all=L.latLngBounds(S.map(function(s){return [s[6],s[7]];}));
   map.fitBounds(all,{padding:[20,20]});
