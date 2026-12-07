@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
 <!--
   Product speed page (Researcher, 12 Nov 2026). Unlinked page at /product-speed/ (Jan, 12 Nov): what each supported design gust unlocks,
-  13 Nov: all finished countries (not Iran, not the US yet); 6 Dec: Iran and all of China added; 7 Dec: Pakistan, Uzbekistan, Tajikistan added, continent check-boxes, opens on Europe. Not linked from any other page or the sitemap. Styling copied from /greenfield/.
+  13 Nov: all finished countries (not Iran, not the US yet); 6 Dec: Iran and all of China added; 7 Dec: Pakistan, Uzbekistan, Tajikistan, then Nicaragua, Honduras, Guatemala, Panama, Costa Rica, El Salvador added, continent check-boxes, opens on Europe. Not linked from any other page or the sitemap. Styling copied from /greenfield/.
   Data: product_speed_sites.js (public fields only: name, country, coordinates, rotors, MWh/yr, 50-yr gust, snow, gust source, protected flag)
   and product_speed_land.js (country outlines, shown under the base map and when tiles cannot load). Loaded with <script> so the page works from disk.
 -->
@@ -660,7 +660,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     </div>
     <div class="below">
       <div class="note-caveat" role="note">
-        <p><strong>About these numbers.</strong> Gust values use the national wind code where we have assessed it. Elsewhere they are estimates from ERA5 yearly maxima (2015–2024), scaled to code values; for existing wind farms the estimate is calibrated against the wind farms already standing. Existing wind farms are covered in Europe (including Serbia and Bosnia and Herzegovina), Morocco, South Africa, Kenya, Ethiopia, Chile, New Zealand, Japan, South Korea, China, Kazakhstan, Vietnam, Thailand, Indonesia, the Philippines, Canada, the United States, Mexico and Brazil (none in Argentina, Algeria, Tunisia, Egypt, Saudi Arabia, Iran, Pakistan, Uzbekistan, Tajikistan, Oman, Laos, Iceland, the Faroe Islands or the other Balkan countries qualify). Protected sites are those inside Natura 2000 (EU) or an OpenStreetMap national park or nature reserve. In tropical-cyclone areas (northern Australia, the Philippines, Vietnam, Japan, South Korea, south-east China's coast, Oman's and Pakistan's coasts, the US Gulf and Atlantic coasts, Mexico's coasts) the estimates can be too low. Energy is the modelled gross WindNext potential per site, a technical maximum before wake, availability and electrical losses, with an uncertainty of roughly ±25–30%. It is not a build plan or a commitment.</p>
+        <p><strong>About these numbers.</strong> Gust values use the national wind code where we have assessed it. Elsewhere they are estimates from ERA5 yearly maxima (2015–2024), scaled to code values; for existing wind farms the estimate is calibrated against the wind farms already standing. Existing wind farms are covered in Europe (including Serbia and Bosnia and Herzegovina), Morocco, South Africa, Kenya, Ethiopia, Chile, New Zealand, Japan, South Korea, China, Kazakhstan, Vietnam, Thailand, Indonesia, the Philippines, Canada, the United States, Mexico, Honduras, El Salvador and Brazil (none in Argentina, Nicaragua, Guatemala, Panama, Costa Rica, Algeria, Tunisia, Egypt, Saudi Arabia, Iran, Pakistan, Uzbekistan, Tajikistan, Oman, Laos, Iceland, the Faroe Islands or the other Balkan countries qualify). Protected sites are those inside Natura 2000 (EU) or an OpenStreetMap national park or nature reserve. In tropical-cyclone areas (northern Australia, the Philippines, Vietnam, Japan, South Korea, south-east China's coast, Oman's and Pakistan's coasts, the US Gulf and Atlantic coasts, Mexico's coasts, the Caribbean side of Central America) the estimates can be too low. Energy is the modelled gross WindNext potential per site, a technical maximum before wake, availability and electrical losses, with an uncertainty of roughly ±25–30%. It is not a build plan or a commitment.</p>
         <p>Base map © <a href="https://www.maptiler.com/copyright/">MapTiler</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Estimates use Copernicus DEM, ERA5 (Copernicus Climate Change Service), Global Wind Atlas, Natura 2000 (EEA) and OpenStreetMap/Overture data; see <a href="../licenses.html">licences and credits</a> and <a href="../terms.html">terms of use</a>. Data as of <span id="upd">4 December 2026</span>.</p>
       </div>
       <div class="notshown">
@@ -692,8 +692,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </footer>
 
 <script src="../assets/vendor/leaflet/leaflet.js"></script>
-<script src="product_speed_land.js?v=202612070750"></script>
-<script src="product_speed_sites.js?v=202612070750"></script>
+<script src="product_speed_land.js?v=202612071450"></script>
+<script src="product_speed_sites.js?v=202612071450"></script>
 <script>
 (function(){
   var h=document.querySelector('.site-header');
