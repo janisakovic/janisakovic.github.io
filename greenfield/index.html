@@ -682,13 +682,17 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     if(isPre(s)) return {radius:STY[c].r+(sel?3:0),color:'#283583',weight:sel?3:1.5,dashArray:sel?null:'3 2',fillColor:'#fff',fillOpacity:.9};
     return {radius:STY[c].r+(sel?3:0),color:'#141B47',weight:sel?3:1.25,fillColor:STY[c].fill,fillOpacity:.95};}
   var renderer=L.canvas({padding:.5,tolerance:6});
-  var cluster=L.markerClusterGroup({chunkedLoading:true,showCoverageOnHover:false,maxClusterRadius:function(z){return z<4?80:z<7?55:40;},spiderfyOnMaxZoom:true,disableClusteringAtZoom:12,
+  // Markers load in batches, and clearLayers() does not stop a batch run. So while BUSY, show() only notes the latest list and loaded() applies it (7 Dec 2026).
+  var BUSY=false,queued=null,refly=null;
+  function loaded(){BUSY=false;if(queued){var ids=queued.ids;queued=null;setMarkers(ids);}else if(refly!=null){var i=refly;refly=null;if(i===cur)select(i,true);}}
+  function setMarkers(ids){if(BUSY){queued={ids:ids};return;}if(cluster._map)BUSY=true;cluster.clearLayers();cluster.addLayers(ids?ids.map(function(i){return markers[i];}):markers);}
+  var cluster=L.markerClusterGroup({chunkedLoading:true,chunkProgress:function(n,total){if(n===total)setTimeout(loaded,0);},showCoverageOnHover:false,maxClusterRadius:function(z){return z<4?80:z<7?55:40;},spiderfyOnMaxZoom:true,disableClusteringAtZoom:12,
     iconCreateFunction:function(c){var ms=c.getAllChildMarkers(),n=ms.length,pend=ms.every(function(m){return S[m._i][3]==null;}),pre=!pend&&ms.every(function(m){return isPre(S[m._i]);});
       var sz=n<10?34:n<50?40:n<150?46:52,k=n<10?'':n<50?' cl--m':' cl--l';
       return L.divIcon({html:'<div class="cl'+k+(pend?' cl--pending':pre?' cl--prelim':'')+'" style="width:'+sz+'px;height:'+sz+'px">'+n+'</div>',className:'',iconSize:[sz,sz]});}});
   var markers=S.map(function(s,i){var m=L.circleMarker([s[6],s[7]],Object.assign({renderer:renderer},style(s)));m._i=i;
     m.bindTooltip('<span dir="auto">'+esc(s[0])+'</span>',{direction:'top',offset:[0,-6]});m.on('click',function(){select(i,false);});return m;});
-  cluster.addLayers(markers);map.addLayer(cluster);
+  cluster.addLayers(markers);
   var TOT=0;S.forEach(function(s){TOT+=s[3]||0;});
   document.getElementById('st-sites').textContent=fmt.format(S.length);
   document.getElementById('st-ctry').textContent=Object.keys(byC).length;
@@ -731,7 +735,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   var GS=Infinity,GMAX=120,lastList=null;
   function okG(i){return GS===Infinity||(S[i][9]!=null&&S[i][9]<=GS);}
   function show(list){cancelFly();lastList=list;var ids=list;if(GS!==Infinity)ids=(list||S.map(function(_,i){return i;})).filter(okG);
-    cluster.clearLayers();cluster.addLayers(ids?ids.map(function(i){return markers[i];}):markers);setCount(ids?ids.length:S.length);
+    setMarkers(ids);setCount(ids?ids.length:S.length);
     if(GS!==Infinity){var m=0;ids.forEach(function(i){m+=S[i][3]||0;});count.innerHTML+=' up to '+String(GS)+' m/s · about '+twh(m)+' TWh a year';var na=(list||S.map(function(_,i){return i;})).filter(function(i){return S[i][9]==null;}).length;if(na)count.innerHTML+=' · '+fmt.format(na)+(na===1?' has':' have')+' no gust value yet';}}
   function fitC(k){var b=L.latLngBounds(C[k].idx.map(function(i){return [S[i][6],S[i][7]];}));map.fitBounds(b,{padding:[30,30],maxZoom:8});}
   function showCountry(k){unsel();curC=k;clearSearch();show(C[k].idx);fitC(k);renderCountry(k);view('country');document.title=k+' · New sites map | WindNext';}
@@ -747,7 +751,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   panel.querySelector('.panel__close').addEventListener('click',closeSite);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ps.hidden&&document.activeElement!==q)closeSite();});
   function select(i,fly){
-    unsel();cur=i;var m=markers[i];m.setStyle(style(S[i],true));if(m._map)m.bringToFront();
+    unsel();cur=i;refly=fly&&BUSY?i:null;var m=markers[i];m.setStyle(style(S[i],true));if(m._map)m.bringToFront();
     renderSite(S[i]);view('site');
     function center(){ if(mobile()){var pt=map.project(m.getLatLng(),map.getZoom());var off=panel.offsetHeight*0.45;map.panTo(map.unproject(pt.add([0,Math.min(off,map.getSize().y*0.3)]),map.getZoom()));} }
     if(fly){
@@ -808,6 +812,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   setCount(S.length);
   // Deep links: #<country> opens a country; ?site=<name> opens a site.
   if(location.hash)applyHash();
+  BUSY=true;map.addLayer(cluster); // after the deep link, so #<country> loads only that country
   var p=new URLSearchParams(location.search).get('site');
   if(p){var k=S.findIndex(function(s){return s[0]===p;});if(k>-1)setTimeout(function(){select(k,true);},300);}
   window.WN={select:function(name){var k=S.findIndex(function(s){return s[0]===name;});if(k>-1)select(k,true);return k;},map:map,count:S.length,countries:function(){return Object.keys(C).map(function(k){return {name:k,slug:C[k].slug,eu:C[k].eu,ridges:C[k].idx.length,twh:twh(C[k].mwh),mwh:C[k].mwh};});},showCountry:showCountry,state:function(){return {curC:curC,shown:cluster.getLayers().length,view:!pl.hidden?'list':!pc.hidden?'country':'site'};}};
