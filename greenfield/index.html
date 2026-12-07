@@ -683,9 +683,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     return {radius:STY[c].r+(sel?3:0),color:'#141B47',weight:sel?3:1.25,fillColor:STY[c].fill,fillOpacity:.95};}
   var renderer=L.canvas({padding:.5,tolerance:6});
   // Markers load in batches, and clearLayers() does not stop a batch run. So while BUSY, show() only notes the latest list and loaded() applies it (7 Dec 2026).
-  var BUSY=false,queued=null,refly=null;
+  // The world zoom can be 1.5, but markercluster counts whole levels: without rounding down it skips ridges that have no neighbour, such as a single search result.
+  var MCP=L.MarkerCluster.prototype,mcRec=MCP._recursively;
+  MCP._recursively=function(b,from,to,every,last){return mcRec.call(this,b,Math.floor(from),to,every,last);};
+  var BUSY=false,queued=null,refly=null,SHOWN=null;
   function loaded(){BUSY=false;if(queued){var ids=queued.ids;queued=null;setMarkers(ids);}else if(refly!=null){var i=refly;refly=null;if(i===cur)select(i,true);}}
-  function setMarkers(ids){if(BUSY){queued={ids:ids};return;}if(cluster._map)BUSY=true;cluster.clearLayers();cluster.addLayers(ids?ids.map(function(i){return markers[i];}):markers);}
+  function setMarkers(ids){SHOWN=ids;if(BUSY){queued={ids:ids};return;}if(cluster._map)BUSY=true;cluster.clearLayers();cluster.addLayers(ids?ids.map(function(i){return markers[i];}):markers);}
   var cluster=L.markerClusterGroup({chunkedLoading:true,chunkProgress:function(n,total){if(n===total)setTimeout(loaded,0);},showCoverageOnHover:false,maxClusterRadius:function(z){return z<4?80:z<7?55:40;},spiderfyOnMaxZoom:true,disableClusteringAtZoom:12,
     iconCreateFunction:function(c){var ms=c.getAllChildMarkers(),n=ms.length,pend=ms.every(function(m){return S[m._i][3]==null;}),pre=!pend&&ms.every(function(m){return isPre(S[m._i]);});
       var sz=n<10?34:n<50?40:n<150?46:52,k=n<10?'':n<50?' cl--m':' cl--l';
@@ -699,7 +702,9 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   document.getElementById('st-twh').innerHTML='<small>over</small> '+fmt.format(Math.floor(TOT/1e8)*100)+' TWh';
   // Start fully zoomed out so the whole world is visible (Jan, 11 Nov).
   function worldZoom(){return Math.max(0,Math.floor(map.getBoundsZoom(BOUNDS)*2)/2);}
-  function home(){map.setMinZoom(worldZoom());map.setView(BOUNDS.getCenter(),worldZoom());}
+  // A larger window can raise the lowest zoom by a whole level; the markers are then grouped again from that level.
+  function fitMin(){var f=Math.floor(map.getMinZoom());map.setMinZoom(worldZoom());if(cluster._map&&Math.floor(map.getMinZoom())>f)setMarkers(SHOWN);}
+  function home(){fitMin();map.setView(BOUNDS.getCenter(),worldZoom());}
   home();
   // Country list
   function item(k){var c=C[k];return '<li><a href="#'+c.slug+'" data-c="'+esc(k)+'"><b>'+esc(k)+'</b> · '+fmt.format(c.idx.length)+' ridges</a></li>';}
@@ -802,7 +807,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   document.addEventListener('click',function(e){if(!box.contains(e.target)){res.classList.remove('open');q.setAttribute('aria-expanded','false');}});
   box.querySelector('.search__clear').addEventListener('click',function(){q.value='';filter();q.focus();});
   function pick(i){res.classList.remove('open');q.setAttribute('aria-expanded','false');select(i,true);}
-  window.addEventListener('resize',function(){map.setMinZoom(worldZoom());});
+  window.addEventListener('resize',fitMin);
   var gs=document.getElementById('gs'),gsv=document.getElementById('gsv'),gtimer=null;
   function gLabel(){var v=+gs.value;GS=v>=GMAX?Infinity:v;var t=GS===Infinity?'Any':'Up to '+(v%1?v.toFixed(1):v)+' m/s';gsv.textContent=t;gs.setAttribute('aria-valuetext',GS===Infinity?'Any wind speed':t);}
   gs.value=GMAX;gLabel();
