@@ -600,7 +600,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     <div class="below">
       <div class="note-caveat" role="note">
         <p><strong>About these numbers.</strong> Modelled potential is a technical maximum from public wind and terrain data, with rotors along the whole crest; real projects use a fraction of it. Uncertainty is roughly ±25–30%. Preliminary sites have not had our full modelling check. Your site check gives the real figure. Not a commitment.</p>
-        <p>Base map © <a href="https://www.maptiler.com/copyright/">MapTiler</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Estimates use Copernicus DEM, ERA5 (Copernicus Climate Change Service), Global Wind Atlas and OpenStreetMap/Overture road data; see <a href="../licenses.html">licences and credits</a> and <a href="../terms.html">terms of use</a>.</p>
+        <p>Base map © <a href="https://www.maptiler.com/copyright/">MapTiler</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Estimates use Copernicus DEM, ERA5 (Copernicus Climate Change Service), Global Wind Atlas and OpenStreetMap/Overture road data. Some mountain names: <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted. See <a href="../licenses.html">licences and credits</a> and <a href="../terms.html">terms of use</a>.</p>
       </div>
       <div class="notshown">
         <h3>Have a ridge in mind?</h3>
@@ -632,7 +632,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 
 <script src="../assets/vendor/leaflet/leaflet.js"></script>
 <script src="../assets/vendor/markercluster/leaflet.markercluster.js"></script>
-<script src="greenfield_map_sites.js?v=202612120504"></script>
+<script src="greenfield_map_sites.js?v=202612120919"></script>
 <script>
 (function(){
   var h=document.querySelector('.site-header');
@@ -773,7 +773,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   function cancelFly(){if(flyDone){map.off('moveend',flyDone);flyDone=null;}}
   // Search (all countries; a search leaves the country view)
   var q=document.getElementById('q'),box=document.getElementById('search'),res=document.getElementById('results');
-  function norm(t){return (t||'').normalize('NFD').replace(/[̀-ًͯ-ٰٟ]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').toLowerCase();}
+  function norm(t){return (t||'').normalize('NFD').replace(/[̀-ًͯ-ٰٟ]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').toLowerCase().replace(/[ðđøłıæþßŋ’]/g,function(c){return {'ð':'d','đ':'d','ø':'o','ł':'l','ı':'i','æ':'ae','þ':'th','ß':'ss','ŋ':'n','’':"'"}[c];});}
   var IDX=S.map(function(s){return norm(s[0]+' '+s[1]+' '+(s[2]||'')+(s[1]==='Türkiye'?' turkey':''));});
   var timer=null,active=-1,hits=[];
   function clearSearch(){q.value='';box.classList.remove('has-q');res.classList.remove('open');q.setAttribute('aria-expanded','false');res.innerHTML='';}
