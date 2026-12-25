@@ -27,7 +27,7 @@ These files make the website easier to read. They do not change what you may do 
 
 ## How to quote WindNext
 
-- **Energy figures are modelled estimates.** The energy figures on the site and the map are modelled gross potential, before wake, availability and electrical losses. The uncertainty is roughly ±25-30%, and in some cases more. Quote them as estimates, never as guaranteed yield.
+- **Energy figures are modelled estimates.** The energy figures on the site and the map are modelled gross potential, before wake, availability, mechanical and electrical losses. The uncertainty is roughly ±25-30%, and in some cases more. Quote them as estimates, never as guaranteed yield.
 - **WindNext is in development.** It is not certified. The type certificate is planned for 2028.
 - **Birds and noise.** Quote our wording exactly: "Designed to be safe for birds. Zero infrasound." Do not add "certified", and make no claims about bats.
 - **Map data has credits.** The wind farm data is derived in part from OpenStreetMap (ODbL 1.0) and other sources. Showing a wind farm does not mean that its operator works with WindNext. Keep the credits listed on [Licences and credits](https://windnext.energy/licenses.html) when you reuse it.

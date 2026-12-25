@@ -10,7 +10,7 @@ Wind farm map · Hill and ridge sites in Europe, Türkiye and Morocco
 
 Our modelling estimates how much energy WindNext turbine clusters could add beneath the blades of hill and ridge wind farms across Europe, Türkiye and Morocco (modelled potential). Search for your farm, click it, and request a site check.
 
-- **368** wind farms
+- **363** wind farms
 - **164** operators
 - **13** countries
 
@@ -18,7 +18,7 @@ Search by wind farm name or country
 
 Map legend: Under 10,000 MWh/yr · 10,000–50,000 · Over 50,000 · 5 Group of farms
 
-**368** wind farms shown
+**363** wind farms shown
 
 How to use the map
 
@@ -28,7 +28,7 @@ Click a green dot or a numbered cluster, or search for your farm by name or coun
 
 Modelled potential. [Your site check](https://windnext.energy/index.html#contact) gives the real figure.
 
-**About these numbers.** Modelled potential: a gross estimate from our modelling, using public wind and terrain data, before wake, availability and electrical losses; actual yield depends on micro-siting, wake effects, grid capacity and permitting. Uncertainty is roughly ±25-30%. Some estimates, mainly for recently added farms, use a simplified (clipped) wind calibration and are preliminary, so treat them with extra caution. Not a commitment.
+**About these numbers.** Modelled potential: a gross estimate from our modelling, using public wind and terrain data, before wake, availability, mechanical and electrical losses; actual yield depends on micro-siting, wake effects, grid capacity and permitting. Uncertainty is roughly ±25-30%. Some estimates, mainly for recently added farms, use a simplified (clipped) wind calibration and are preliminary, so treat them with extra caution. Not a commitment.
 
 Households equivalent assumes 3.6 MWh of electricity per household per year (EU average per dwelling, ODYSSEE-MURE). It is shown only for calibrated estimates. Base map © [MapTiler](https://www.maptiler.com/copyright/) © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Estimates use Copernicus DEM, ERA5 (Copernicus Climate Change Service) and Global Wind Atlas data; see [licences and credits](https://windnext.energy/licenses.html) and [terms of use](https://windnext.energy/terms.html).
 

@@ -213,19 +213,19 @@ recyclable steel and aluminium, blades included
 
 extreme wind design
 
-[368 hill and ridge wind farms on our map](https://windnext.energy/map.html)
+[363 hill and ridge wind farms on our map](https://windnext.energy/map.html)
 
 Yield per km of ridge
 
-~38,700 MWh/yr
+~6,800 MWh/yr
 
-per km of ridge crest at 8 m/s mean wind speed.
+per km of ridge, the average for the ridges we target first. The best one reaches ~34,000.
 
-About 15 MW installed per km (about 109 rotors), 355 MWh per rotor per year at 8 m/s mean wind speed. Modelled gross potential.
+Averaged over the whole ridge, with rotors only where the crest faces the wind: about 29 per km, each about 240 MWh a year. Modelled gross potential.
 
-### By mean wind at hub height, facing the wind
+### Full rows, facing the wind
 
-| Mean wind at hub height | MWh/year per rotor | MWh/year per km (about 109 rotors) |
+| Mean wind at hub height | MWh/year per rotor | MWh/year per km of full rows (about 109 rotors) |
 | --- | --- | --- |
 | 6 m/s | 220 | ~23,980 |
 | 7 m/s | 280 | ~30,520 |
@@ -234,7 +234,7 @@ About 15 MW installed per km (about 109 rotors), 355 MWh per rotor per year at 8
 | 10 m/s | 500 | ~54,500 |
 | 11 m/s | 580 | ~63,220 |
 
-**Is your wind farm on our map?** See the modelled potential for 368 hill and ridge wind farms across Europe, Türkiye and Morocco.
+**Is your wind farm on our map?** See the modelled potential for 363 hill and ridge wind farms across Europe, Türkiye and Morocco.
 
 [Find your wind farm](https://windnext.energy/map.html)
 
