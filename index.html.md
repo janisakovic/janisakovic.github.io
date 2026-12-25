@@ -217,22 +217,22 @@ extreme wind design
 
 Yield per km of ridge
 
-~6,800 MWh/yr
+~35,100 MWh/yr
 
-per km of ridge, the average for the ridges we target first. The best one reaches ~34,000.
+per km of ridge crest at 8 m/s mean wind speed at hub height. A theoretical maximum, on a perfect ridge.
 
-Averaged over the whole ridge, with rotors only where the crest faces the wind: about 29 per km, each about 240 MWh a year. Modelled gross potential.
+Unbroken rows over the whole km, square to the wind: 99 rotors, about 13.4 MW installed, 355 MWh per rotor per year. Modelled gross potential.
 
 ### Full rows, facing the wind
 
-| Mean wind at hub height | MWh/year per rotor | MWh/year per km of full rows (about 109 rotors) |
+| Mean wind at hub height | MWh/year per rotor | MWh/year per km of full rows (99 rotors) |
 | --- | --- | --- |
-| 6 m/s | 220 | ~23,980 |
-| 7 m/s | 280 | ~30,520 |
-| 8 m/s | 355 | ~38,695 |
-| 9 m/s | 430 | ~46,870 |
-| 10 m/s | 500 | ~54,500 |
-| 11 m/s | 580 | ~63,220 |
+| 6 m/s | 220 | ~21,780 |
+| 7 m/s | 280 | ~27,720 |
+| 8 m/s | 355 | ~35,145 |
+| 9 m/s | 430 | ~42,570 |
+| 10 m/s | 500 | ~49,500 |
+| 11 m/s | 580 | ~57,420 |
 
 **Is your wind farm on our map?** See the modelled potential for 363 hill and ridge wind farms across Europe, Türkiye and Morocco.
 
