@@ -68,9 +68,9 @@ WindNext is a modular multi-rotor wind turbine designed for hills. Instead of on
 2. ### Fixed, facing the ridge wind.
 
    The clusters don't yaw. Cross-ridge wind is caught from both sides of the crest, so a single cluster works whichever way the prevailing wind blows across the ridge.
-3. ### One effect, one module.
+3. ### Two effects, one module.
 
-   Our flow simulations show the shroud speeds up the wind at the rotor, even when the wind arrives at an angle.
+   Our flow simulations show the shroud speeds up the wind at the rotor, even when the wind arrives at an angle. Rotors close together increase the yield of each one.
 4. ### Built on site from small parts.
 
    95% of each module is made of only four parts: hoop modules, crossbar holders, shroud envelope parts and blades. The biggest segment is 1.5 × 11.3 × 2.2 m and weighs 2.3 tonnes, so it travels on smaller trucks and goes up with smaller cranes on your existing roads.
